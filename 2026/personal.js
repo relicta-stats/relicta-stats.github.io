@@ -155,7 +155,11 @@ byId('saveCard').onclick=()=>{
   link.download='RELICTA-2026-'+selected.name+'.png';
   link.click();
 };
-awards.forEach(([title,desc],i)=>{
+// Сначала показываем призёров, сохраняя номера ссылок на прежние номинации.
+const podiumAwards = [12, 13];
+const awardOrder = [...podiumAwards, ...Array.from(awards.keys()).filter(i=>!podiumAwards.includes(i))];
+awardOrder.forEach(i=>{
+  const [title,desc]=awards[i];
   const panel=node('article','',byId('medals'));
   panel.id='award-'+i;
   node('h3',title,panel);
